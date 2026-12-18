@@ -3,18 +3,20 @@ name: Create and attest File
 on:
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   create-and-attest:
     runs-on: ubuntu-latest
     permissions:
-      id-token: write
       contents: read
-      attestations: write
+      id-token: write # request a Sigstore signing certificate
+      attestations: write # store the attestation on GitHub
     steps:
       - name: Create test file
         run: echo "TEST" > test.txt
 
       - name: Generate provenance attestation
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: 'test.txt'
